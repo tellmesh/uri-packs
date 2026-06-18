@@ -6,14 +6,16 @@ Monorepo z osobnymi paczkami URI capability dla ekosystemu TellMesh.
 URI → manifest → policy → handler → event → result
 ```
 
-Paczki są ładowane przez [`urisys`](../urisys) — ten projekt dostarcza tylko manifesty i handlery, bez runtime/controllera.
+Paczki są ładowane przez **[urisys](../urisys)** (orchestrator). Runtime: **[uricore](../uricore)** (`uri_control` + `uri_control.edge`). Router: **[urirouter](../urirouter)**.
+
+Mapa ekosystemu: [urisys/docs/MESH.md](../urisys/docs/MESH.md) · [urisys/docs/ECOSYSTEM.md](../urisys/docs/ECOSYSTEM.md)
 
 ## Skład
 
 ```text
-../uricore/      # osobne repo: parser, registry, dispatcher, event store, policy
-../uricore-js/   # osobne repo: JS/browser/Node runtime
-../urisys/       # osobne repo: kontrolery, managery, HTTP server, flow, Markpact
+../urirouter/    # intent router (resolve + HTTP/MQTT delegate)
+../uricore/      # control plane + edge runtime (uri_control.edge)
+../urisys/       # orchestrator: CLI, managers, Markpact, Docker glue
 packages/python  # paczki: uribrowser, uridocker, urisystemd...
 packages/js      # paczki JS: uridom-js, uripage-js, urinode-js...
 scripts/         # instalacja i smoke test całego stacku
